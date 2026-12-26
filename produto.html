@@ -1,0 +1,24 @@
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Produto — AMORA</title><link rel="stylesheet" href="style.css"></head><body>
+<div class="page"><div class="prod" id="prod"></div>
+<section style="padding:60px 0 0"><div class="sec-h"><h2>Também vai gostar</h2></div><div class="grid" id="rel"></div></section></div>
+<script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="app.js"></script><script>
+chrome();
+let id=new URLSearchParams(location.search).get('id');
+let p=PROD.find(x=>x.id===id)||PROD[0];document.title=p.nome+' — AMORA';
+let tam='12M',q=1;
+document.getElementById('prod').innerHTML='<div class="ph reveal in"><img src="'+p.img+'" alt="'+p.nome+'"></div><div>'+
+'<div class="cat" style="letter-spacing:.26em;text-transform:uppercase;font-size:11px;color:var(--rose)">'+p.cat+'</div>'+
+'<h1>'+p.nome+'</h1><div class="pr">'+fmt(p.preco)+'</div><p style="color:var(--mut);line-height:1.8">'+p.desc+'</p>'+
+'<label style="margin-top:22px">Tamanho</label><div class="sizes" id="sizes">'+['3M','6M','12M','18M','2A','3A','4A'].map(s=>'<button class="'+(s===tam?'on':'')+'" data-s="'+s+'">'+s+'</button>').join('')+'</div>'+
+'<div class="qty"><button id="qm">−</button><b id="qv">1</b><button id="qp">+</button></div>'+
+'<button class="btn" id="add" style="width:100%;padding:16px">Adicionar à encomenda</button>'+
+'<a class="btn ghost" href="chat.html" style="width:100%;padding:16px;text-align:center;margin-top:10px">Perguntar no chat</a>'+
+'<div class="det"><b>Material:</b> '+p.mat+'<br><b>Proveniência:</b> confeção cuidada, bordados e smocks feitos à mão<br><b>Entrega:</b> 2–5 dias úteis, embalagem de presente oferecida<br><b>Pagamento:</b> M-Pesa ou e-Mola, confirmado na encomenda<br><b>Devoluções:</b> até 30 dias, peça sem uso e com etiqueta</div></div>';
+document.querySelectorAll('#sizes button').forEach(b=>b.onclick=()=>{tam=b.dataset.s;document.querySelectorAll('#sizes button').forEach(x=>x.classList.toggle('on',x===b));});
+document.getElementById('qm').onclick=()=>{q=Math.max(1,q-1);document.getElementById('qv').textContent=q;};
+document.getElementById('qp').onclick=()=>{q=Math.min(9,q+1);document.getElementById('qv').textContent=q;};
+document.getElementById('add').onclick=()=>addCart(p.id,tam,q);
+document.getElementById('rel').innerHTML=PROD.filter(x=>x.id!==p.id).slice(0,4).map(card).join('');
+document.querySelectorAll('#rel .reveal').forEach(e=>e.classList.add('in'));
+</script></body></html>

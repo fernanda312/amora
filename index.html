@@ -1,1 +1,49 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>AMORA</title></head><body><h1>AMORA</h1><p>Em breve.</p></body></html>
+<!DOCTYPE html><html lang="pt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AMORA — Roupa de Bebé e Criança</title><meta name="description" content="Roupa de bebé e criança de luxo: smocks bordados à mão, caxemira e algodão orgânico.">
+<link rel="stylesheet" href="style.css"></head><body>
+<div class="hero"><img id="heroImg" alt="Crianças com roupa AMORA junto ao mar">
+<div class="cap"><h1>A nova coleção chegou</h1></div></div>
+<div class="cats" id="cats">
+<a href="#nascimento" data-f="Nascimento">Nascimento &amp; Bebé</a>
+<a href="#menina" data-f="Menina">Menina</a>
+<a href="#menino" data-f="Menino">Menino</a>
+<a href="#festa" data-f="Festa">Festa</a>
+<a href="#colecao" data-f="">Tudo</a></div>
+
+<section id="festa"><div class="sec-h reveal"><h2>Trajes de festa</h2>
+<p>Ouro discreto, rosa empolvado e azul-marinho: a coleção ilumina-se para transformar as grandes ocasiões em festas inesquecíveis.</p></div>
+<div class="grid" id="gridFesta"></div></section>
+
+<div class="split reveal"><div class="ph"><img id="valiseImg" alt="Mala de nascimento AMORA"></div>
+<div class="tx"><h2>A mala de nascimento</h2>
+<p>Tudo o que os primeiros dias pedem, escolhido peça a peça e arrumado numa mala que se guarda para sempre — para oferecer ou para preparar a chegada.</p>
+<a class="btn" href="produto.html?id=mala-nascimento">Descobrir</a></div></div>
+
+<section id="colecao"><div class="sec-h reveal"><h2>Nova coleção</h2>
+<p>Smocks bordados à mão, caxemira leve e algodão orgânico, do nascimento aos primeiros anos.</p></div>
+<div class="grid" id="gridAll"></div></section>
+
+<div class="services">
+<div class="reveal"><div class="ic">✦</div><h4>Entrega em casa</h4><p>Em todo o país, com cuidado</p></div>
+<div class="reveal"><div class="ic">↺</div><h4>Devoluções fáceis</h4><p>Até 30 dias após a entrega</p></div>
+<div class="reveal"><div class="ic">❦</div><h4>Embalagem de presente</h4><p>Oferecida, à sua escolha</p></div>
+<div class="reveal"><div class="ic">✎</div><h4>Atendimento</h4><p><a href="chat.html" style="text-decoration:underline">Fale connosco no chat</a></p></div>
+</div>
+<script src="img-1.js"></script><script src="img-2.js"></script><script src="img-3.js"></script><script src="app.js"></script><script>
+chrome();document.getElementById('heroImg').src=IMG['hero1.jpg'];document.getElementById('valiseImg').src=IMG['valise.jpg'];
+const festa=['vestido-veludo','vestido-azul','cardigan-rosa','camisola-tricolor'];
+document.getElementById('gridFesta').innerHTML=festa.map((id,i)=>card(PROD.find(p=>p.id===id),i)).join('');
+let ioF=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.05,rootMargin:'90px'});
+document.querySelectorAll('#gridFesta .reveal').forEach(e=>ioF.observe(e));
+function render(f){let list=f?PROD.filter(p=>p.cat===f||(f==='Nascimento'&&p.cat==='Bebé')):PROD;
+document.getElementById('gridAll').innerHTML=list.map(card).join('');
+let io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add('in')}),{threshold:.05,rootMargin:'90px'});
+document.querySelectorAll('#gridAll .reveal').forEach(e=>io.observe(e));}
+render('');
+document.querySelectorAll('#cats a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();
+document.querySelectorAll('#cats a').forEach(x=>x.classList.remove('on'));a.classList.add('on');render(a.dataset.f);
+document.getElementById(a.dataset.f==='Festa'?'festa':'colecao').scrollIntoView({behavior:'smooth'});}));
+const anchors={nascimento:'Nascimento',menina:'Menina',menino:'Menino'};
+function fromHash(){let h=location.hash.slice(1);if(anchors[h]){render(anchors[h]);document.getElementById('colecao').scrollIntoView({behavior:'smooth'});}}
+addEventListener('hashchange',fromHash);fromHash();
+</script></body></html>
